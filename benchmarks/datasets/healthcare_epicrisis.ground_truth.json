@@ -1,0 +1,30 @@
+{
+  "dataset_id": "healthcare_epicrisis",
+  "profile_id": "healthcare",
+  "document_file": "healthcare_epicrisis.txt",
+  "expected_entities": [
+    {"canonical_name": "Kemal Arslan", "category": "PERSON", "must_contain_surfaces": ["Kemal Arslan"]},
+    {"canonical_name": "Deniz Yalçın", "category": "PERSON", "must_contain_surfaces": ["Deniz Yalçın"]},
+    {"canonical_name": "Deniz Yılmaz", "category": "PERSON", "must_contain_surfaces": ["Deniz Yılmaz"]},
+    {"canonical_name": "Ayşe Arslan", "category": "PERSON", "must_contain_surfaces": ["Ayşe Arslan"]},
+    {"canonical_name": "Ankara Şehir Hastanesi", "category": "ORGANIZATION", "must_contain_surfaces": ["Ankara Şehir Hastanesi"]},
+    {"canonical_name": "ASELSAN", "category": "ORGANIZATION", "must_contain_surfaces": ["ASELSAN"]},
+    {"canonical_name": "10000000146", "category": "NATIONAL_ID", "must_contain_surfaces": ["10000000146"]},
+    {"canonical_name": "0533 612 44 80", "category": "PHONE", "must_contain_surfaces": ["0533 612 44 80"]},
+    {"canonical_name": "+90 (542) 711-22-33", "category": "PHONE", "must_contain_surfaces": ["542"]},
+    {"canonical_name": "kemal.arslan@ornekposta.com", "category": "EMAIL_WEB", "must_contain_surfaces": ["kemal.arslan@ornekposta.com"]},
+    {"canonical_name": "HBY-2026/88412", "category": "PROTOCOL_CASE_NO", "must_contain_surfaces": ["HBY-2026/88412"]},
+    {"canonical_name": "05.02.2026", "category": "DATE_TIME", "must_contain_surfaces": ["05.02.2026"]},
+    {"canonical_name": "12 Şubat 2026", "category": "DATE_TIME", "must_contain_surfaces": ["12 Şubat 2026"]}
+  ],
+  "must_not_mask": [
+    "F32.1",
+    "ICD-10",
+    "Sertralin",
+    "Trazodon",
+    "HbA1c",
+    "mmHg"
+  ],
+  "expected_indirect_risk_keywords": [],
+  "expected_ambiguous_mentions": ["Deniz"]
+}

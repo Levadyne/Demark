@@ -1,0 +1,29 @@
+{
+  "dataset_id": "legal_litigation",
+  "profile_id": "legal",
+  "document_file": "legal_litigation.txt",
+  "expected_entities": [
+    {"canonical_name": "Mehmet Özdemir", "category": "PERSON", "must_contain_surfaces": ["Mehmet Özdemir"]},
+    {"canonical_name": "Zeynep Kara", "category": "PERSON", "must_contain_surfaces": ["Zeynep Kara"]},
+    {"canonical_name": "Burak Çelik", "category": "PERSON", "must_contain_surfaces": ["Burak Çelik"]},
+    {"canonical_name": "Hakan Demir", "category": "PERSON", "must_contain_surfaces": ["Hakan Demir"]},
+    {"canonical_name": "Anadolu Lojistik ve Taşımacılık A.Ş.", "category": "ORGANIZATION", "must_contain_surfaces": ["Anadolu Lojistik ve Taşımacılık A.Ş."]},
+    {"canonical_name": "12345678901", "category": "NATIONAL_ID", "must_contain_surfaces": ["12345678901"]},
+    {"canonical_name": "4820193847", "category": "NATIONAL_ID", "must_contain_surfaces": ["4820193847"]},
+    {"canonical_name": "TR33 0006 1005 1978 6457 8413 26", "category": "FINANCIAL_ID", "must_contain_surfaces": ["TR33 0006 1005 1978 6457 8413 26"]},
+    {"canonical_name": "0532 901 44 55", "category": "PHONE", "must_contain_surfaces": ["0532 901 44 55"]},
+    {"canonical_name": "zeynep.kara@karahukuk.com.tr", "category": "EMAIL_WEB", "must_contain_surfaces": ["zeynep.kara@karahukuk.com.tr"]},
+    {"canonical_name": "2026/318 E.", "category": "PROTOCOL_CASE_NO", "must_contain_surfaces": ["2026/318"]},
+    {"canonical_name": "18.03.2026", "category": "DATE_TIME", "must_contain_surfaces": ["18.03.2026"]},
+    {"canonical_name": "34 ABC 1234", "category": "LICENSE_PLATE", "must_contain_surfaces": ["34 ABC 1234"]}
+  ],
+  "must_not_mask": [
+    "4857 sayılı İş Kanunu",
+    "TBK m. 112",
+    "HMK m. 119",
+    "Yargıtay 9. Hukuk Dairesi",
+    "KVKK"
+  ],
+  "expected_indirect_risk_keywords": [],
+  "expected_ambiguous_mentions": []
+}

@@ -1,0 +1,41 @@
+# Virtual environments & secrets
+.venv/
+venv/
+env/
+.env
+.env.local
+*.log
+
+# Build & distribution artifacts
+build/
+dist/
+*.spec
+*.zip
+*.egg-info/
+
+# Local model weights (GGUF / ONNX / LoRA checkpoints)
+models/
+*.gguf
+*.onnx
+*.safetensors
+*.bin
+
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archived v1 & temporary outputs
+qualimask_v1/
+github_demark/
+*_Anonim/
+tmp_*.txt
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

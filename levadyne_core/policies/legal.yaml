@@ -1,0 +1,61 @@
+profile_id: legal
+title_tr: "Hukuk ve Mevzuat"
+subtitle_tr: "Dava dilekçeleri, sözleşmeler ve bilirkişi raporları — kanun maddeleri ve Yargıtay içtihatları korunur."
+enable_indirect_risk_audit: true
+ambiguity_confidence_threshold: 0.85
+
+entity_types:
+  - category: PERSON
+    label_tr: "Taraf, Tanık ve Avukat Adları"
+    description_tr: "Davacı, davalı, tanık ve vekil adları."
+    default_enabled: true
+  - category: ORGANIZATION
+    label_tr: "Şirket ve Kurum Unvanları"
+    description_tr: "Ticaret unvanları, vakıf, dernek ve kurum adları."
+    default_enabled: true
+  - category: PROTOCOL_CASE_NO
+    label_tr: "Mahkeme Esas ve Karar No"
+    description_tr: "Dosya esas, karar ve icra takip numaraları."
+    default_enabled: true
+  - category: NATIONAL_ID
+    label_tr: "T.C. Kimlik ve Vergi No (VKN)"
+    description_tr: "Gerçek kişi TCKN ve tüzel kişi VKN kayıtları."
+    default_enabled: true
+  - category: FINANCIAL_ID
+    label_tr: "IBAN ve Banka Hesapları"
+    description_tr: "Ödeme ve icra hesap numaraları."
+    default_enabled: true
+  - category: ADDRESS
+    label_tr: "Açık Adres ve Taşınmaz Bilgisi"
+    description_tr: "Tebligat ve ikamet adresleri."
+    default_enabled: true
+  - category: LOCATION
+    label_tr: "İl ve İlçe Adları"
+    description_tr: "Coğrafi lokasyon bilgileri."
+    default_enabled: true
+  - category: PHONE
+    label_tr: "Telefon Numaraları"
+    description_tr: "Taraf ve büro iletişim numaraları."
+    default_enabled: true
+  - category: EMAIL_WEB
+    label_tr: "E-posta ve UYAP/Web Adresleri"
+    description_tr: "KEP, e-posta ve web adresleri."
+    default_enabled: true
+  - category: DATE_TIME
+    label_tr: "Dava ve Sözleşme Tarihleri"
+    description_tr: "Fesih, oturum ve dilekçe tarihleri."
+    default_enabled: true
+  - category: LICENSE_PLATE
+    label_tr: "Araç Plakaları"
+    description_tr: "Trafik veya kaza dosyalarındaki plaka numaraları."
+    default_enabled: false
+
+protection_rules:
+  - rule_id: legal_statutes
+    label_tr: "Kanun Maddeleri ve Mevzuat"
+    description_tr: "4857 sayılı İş Kanunu, TBK, HMK, TCK, KVKK referansları korunur."
+    default_enabled: true
+  - rule_id: court_precedents
+    label_tr: "Yargıtay ve Danıştay İçtihatları"
+    description_tr: "Yüksek yargı daire adları ve emsal atıfları maskelenmez."
+    default_enabled: true

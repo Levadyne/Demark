@@ -1,0 +1,61 @@
+profile_id: academic
+title_tr: "Akademik Nitel Araştırma"
+subtitle_tr: "Mülakat, odak grup ve saha gözlem deşifreleri — unvanlar, hitaplar ve APA/ölçek atıfları korunur."
+enable_indirect_risk_audit: true
+ambiguity_confidence_threshold: 0.85
+
+entity_types:
+  - category: PERSON
+    label_tr: "Katılımcı ve Kişi Adları"
+    description_tr: "Katılımcı, görüşmeci ve üçüncü şahıs adları (unvanlar hariç)."
+    default_enabled: true
+  - category: ORGANIZATION
+    label_tr: "Üniversite, Hastane ve Kurumlar"
+    description_tr: "Kurum tam adları ve kısaltmaları (ESOGÜ, TUSAŞ vb.)."
+    default_enabled: true
+  - category: LOCATION
+    label_tr: "Konum, İl, İlçe ve Semt"
+    description_tr: "Şehir, ilçe ve mahalle adları."
+    default_enabled: true
+  - category: ADDRESS
+    label_tr: "Açık Adresler"
+    description_tr: "Bulvar, sokak, bina ve kapı numarası içeren adresler."
+    default_enabled: true
+  - category: NATIONAL_ID
+    label_tr: "T.C. Kimlik Numaraları"
+    description_tr: "11 haneli TCKN kayıtları."
+    default_enabled: true
+  - category: FINANCIAL_ID
+    label_tr: "IBAN ve Ödeme Bilgileri"
+    description_tr: "Teşvik veya tazminat IBAN numaraları."
+    default_enabled: true
+  - category: PHONE
+    label_tr: "Telefon Numaraları"
+    description_tr: "Cep, sabit hat ve uluslararası numaralar."
+    default_enabled: true
+  - category: EMAIL_WEB
+    label_tr: "E-posta ve Web Adresleri"
+    description_tr: "Kurumsal veya kişisel e-posta ve URL kayıtları."
+    default_enabled: true
+  - category: PROTOCOL_CASE_NO
+    label_tr: "Etik Kurul ve Protokol No"
+    description_tr: "Karar, onay ve klinik araştırma protokol numaraları."
+    default_enabled: true
+  - category: DATE_TIME
+    label_tr: "Görüşme ve Olay Tarihleri"
+    description_tr: "Sayısal ve metinsel tarih ifadeleri."
+    default_enabled: true
+
+protection_rules:
+  - rule_id: academic_titles_and_honorifics
+    label_tr: "Unvan ve Sosyolojik Hitaplar"
+    description_tr: "Prof. Dr., Doç. Dr., Uzm. Dr., Hocam, Hanım, Bey ifadeleri korunur."
+    default_enabled: true
+  - rule_id: apa_citations_and_scales
+    label_tr: "Psikometrik Ölçekler ve APA Atıfları"
+    description_tr: "Maslach, Beck, Cohen vd. gibi literatür atıfları maskelenmez."
+    default_enabled: true
+  - rule_id: homonym_common_nouns
+    label_tr: "Cins İsim Eşsesliler"
+    description_tr: "Deniz havası, ırmak kenarında, demir eksikliği gibi cins isimler korunur."
+    default_enabled: true

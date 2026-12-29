@@ -1,0 +1,53 @@
+profile_id: healthcare
+title_tr: "Sağlık ve Klinik"
+subtitle_tr: "Epikriz, anamnez ve psikiyatri gözlem raporları — ICD-10 tanı kodları ve ilaç etken maddeleri korunur."
+enable_indirect_risk_audit: true
+ambiguity_confidence_threshold: 0.85
+
+entity_types:
+  - category: PERSON
+    label_tr: "Hasta, Yakını ve Sağlık Personeli"
+    description_tr: "Hasta, aile bireyleri, hekim ve hemşire adları."
+    default_enabled: true
+  - category: ORGANIZATION
+    label_tr: "Hastane, Klinik ve İşyeri"
+    description_tr: "Sağlık kuruluşları ve hastanın çalıştığı kurumlar."
+    default_enabled: true
+  - category: PROTOCOL_CASE_NO
+    label_tr: "Hasta Protokol ve Barkod No"
+    description_tr: "HBYS protokol, dosya ve laboratuvar barkod numaraları."
+    default_enabled: true
+  - category: NATIONAL_ID
+    label_tr: "T.C. Kimlik Numaraları"
+    description_tr: "11 haneli hasta ve yakın TCKN bilgileri."
+    default_enabled: true
+  - category: PHONE
+    label_tr: "İletişim Telefonları"
+    description_tr: "Hasta ve acil durum yakını telefon numaraları."
+    default_enabled: true
+  - category: EMAIL_WEB
+    label_tr: "E-posta Adresleri"
+    description_tr: "Hekim ve hasta e-posta adresleri."
+    default_enabled: true
+  - category: ADDRESS
+    label_tr: "İkamet Adresleri"
+    description_tr: "Açık ev veya iş adresleri."
+    default_enabled: true
+  - category: LOCATION
+    label_tr: "İl ve İlçe Bilgileri"
+    description_tr: "Şehir ve ilçe adları."
+    default_enabled: true
+  - category: DATE_TIME
+    label_tr: "Yatış, Vizit ve Taburcu Tarihleri"
+    description_tr: "Klinik başvuru ve işlem tarihleri."
+    default_enabled: true
+
+protection_rules:
+  - rule_id: icd_diagnosis_codes
+    label_tr: "ICD-10 / ICD-11 Tanı Kodları"
+    description_tr: "F32.1, I10 gibi uluslararası hastalık kodları korunur."
+    default_enabled: true
+  - rule_id: clinical_medications_and_labs
+    label_tr: "İlaç Etken Maddeleri ve Lab Değerleri"
+    description_tr: "Sertralin, Trazodon, HbA1c, B12, mmHg ifadeleri korunur."
+    default_enabled: true

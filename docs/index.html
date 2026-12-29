@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEMARK — by LEVADYNE | Çevrimdışı Doğrulanabilir Belge Anonimleştirme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #101014;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --dim: #71717A;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13.5px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 40px; padding: 0 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: transparent; color: var(--text);
+      cursor: pointer; transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .btn:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.4); }
+    .btn--primary { background: #FFFFFF; color: #09090B; border-color: #FFFFFF; }
+    .btn--primary:hover { background: #E4E4E7; border-color: #E4E4E7; color: #09090B; }
+    .btn--sm { height: 34px; padding: 0 14px; font-size: 12.5px; border-radius: 6px; }
+
+    /* Hero */
+    .hero { padding: 84px 0 64px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em;
+      color: var(--dim); text-transform: uppercase; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em;
+      line-height: 1.1; max-width: 820px;
+    }
+    .hero-sub {
+      margin-top: 20px; font-size: 16px; color: var(--muted); max-width: 680px; line-height: 1.65;
+    }
+    .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .stats {
+      margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px; border-top: 1px solid var(--border); padding-top: 28px;
+    }
+    .stat-val { font-family: var(--mono); font-size: 20px; font-weight: 600; }
+    .stat-lbl { font-size: 12.5px; color: var(--dim); margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sec-sub { font-size: 14px; color: var(--muted); max-width: 680px; margin-bottom: 32px; }
+
+    /* Architecture Grid */
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 20px;
+      background: transparent; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-num { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+    .card-title { font-size: 14.5px; font-weight: 600; }
+    .card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    /* Interactive Demo */
+    .demo-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .demo-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .demo-box {
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column; background: var(--surface);
+    }
+    .demo-box__head {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; font-weight: 600; color: var(--muted);
+    }
+    textarea#demoInput {
+      width: 100%; min-height: 240px; padding: 16px; background: transparent;
+      border: none; color: var(--text); font-family: var(--sans); font-size: 13.5px;
+      line-height: 1.7; resize: vertical; outline: none;
+    }
+    #demoOutput {
+      min-height: 240px; padding: 16px; font-size: 13.5px; line-height: 1.75;
+      white-space: pre-wrap; color: #E4E4E7;
+    }
+    .mask-pill {
+      font-family: var(--mono); font-size: 12px; font-weight: 600;
+      background: #FFFFFF; color: #09090B; padding: 1px 6px; border-radius: 3px;
+    }
+    .keep-pill {
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.45); color: #FAFAFA;
+    }
+    .demo-note { margin-top: 12px; font-size: 12px; color: var(--dim); }
+
+    /* Team */
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .team-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 22px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    footer { padding: 36px 0; font-size: 12.5px; color: var(--dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 780px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .demo-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" aria-label="DEMARK">
+        <svg xmlns="http://www.w3.org/2000/svg" width="114" viewBox="0 579 1500 342" height="26" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="a"><path d="M 10.054688 605.390625 L 332 605.390625 L 332 894.59375 L 10.054688 894.59375 Z"/></clipPath><clipPath id="b"><path d="M 323.4375 798.140625 C 328.480469 783.316406 331.789062 766.457031 331.789062 749.914062 C 331.789062 733.371094 328.953125 717.449219 323.910156 702.78125 C 323.75 702.46875 323.75 702.15625 323.59375 701.84375 C 303.425781 646.75 250.167969 606.171875 188.6875 605.390625 L 10.054688 605.390625 L 10.054688 894.59375 L 188.554688 894.59375 C 250.484375 893.816406 303.742188 853.859375 323.4375 798.140625 Z"/></clipPath></defs><g clip-path="url(#a)"><g clip-path="url(#b)"><rect x="10" y="605" width="322" height="290" fill="#ffffff"/></g></g><rect x="0" y="733" width="361" height="34" fill="#09090B"/><g transform="translate(446, 579)" fill="#ffffff"><g transform="translate(0.597, 255.035)"><path d="M 73.515 -169.171 C 91.523 -169.171 107.304 -165.722 120.859 -158.828 C 134.41 -151.929 144.878 -142.031 152.265 -129.125 C 159.648 -116.226 163.343 -101.179 163.343 -83.984 C 163.343 -66.773 159.648 -51.843 152.265 -39.187 C 144.878 -26.531 134.41 -16.832 120.859 -10.093 C 107.304 -3.363 91.523 0 73.515 0 L 18.25 0 L 18.25 -169.171 Z M 73.515 -22.64 C 93.304 -22.64 108.476 -27.992 119.031 -38.703 C 129.582 -49.41 134.859 -64.503 134.859 -83.984 C 134.859 -103.617 129.582 -118.953 119.031 -129.984 C 108.476 -141.023 93.304 -146.546 73.515 -146.546 L 46 -146.546 L 46 -22.64 Z"/></g><g transform="translate(182.908, 255.035)"><path d="M 46 -146.781 L 46 -97.125 L 104.421 -97.125 L 104.421 -74.484 L 46 -74.484 L 46 -22.64 L 111.734 -22.64 L 111.734 0 L 18.25 0 L 18.25 -169.421 L 111.734 -169.421 L 111.734 -146.781 Z"/></g><g transform="translate(320.19, 255.035)"><path d="M 196.437 -169.171 L 196.437 0 L 168.687 0 L 168.687 -115.875 L 117.078 0 L 97.859 0 L 46 -115.875 L 46 0 L 18.25 0 L 18.25 -169.171 L 48.203 -169.171 L 107.593 -36.515 L 166.75 -169.171 Z"/></g><g transform="translate(544.61, 255.035)"><path d="M 120.25 -34.562 L 49.421 -34.562 L 37.25 0 L 8.281 0 L 68.89 -169.421 L 101.015 -169.421 L 161.625 0 L 132.421 0 Z M 112.453 -57.203 L 84.953 -135.828 L 57.203 -57.203 Z"/></g><g transform="translate(724.001, 255.035)"><path d="M 106.125 0 L 67.187 -67.671 L 46 -67.671 L 46 0 L 18.25 0 L 18.25 -169.171 L 76.671 -169.171 C 89.66 -169.171 100.656 -166.898 109.656 -162.359 C 118.664 -157.816 125.398 -151.734 129.859 -144.109 C 134.328 -136.484 136.562 -127.96 136.562 -118.546 C 136.562 -107.515 133.351 -97.492 126.937 -88.484 C 120.531 -79.472 110.675 -73.347 97.375 -70.109 L 139.234 0 Z M 46 -89.828 L 76.671 -89.828 C 87.054 -89.828 94.882 -92.421 100.156 -97.609 C 105.437 -102.804 108.078 -109.785 108.078 -118.546 C 108.078 -127.304 105.476 -134.16 100.281 -139.109 C 95.093 -144.066 87.222 -146.546 76.671 -146.546 L 46 -146.546 Z"/></g><g transform="translate(887.57, 255.035)"><path d="M 111.484 0 L 46 -75.703 L 46 0 L 18.25 0 L 18.25 -169.171 L 46 -169.171 L 46 -92.015 L 111.734 -169.171 L 146.546 -169.171 L 73.031 -84.468 L 147.75 0 Z"/></g></g></svg>
+      </a>
+      <nav class="nav-links">
+        <a href="#mimari">Mimari</a>
+        <a href="#demo">Canlı Demo</a>
+        <a href="#indir">İndir &amp; Geliştirici</a>
+        <a href="#ekip">Ekip</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="https://github.com/Levadyne/Demark/releases/latest/download/DEMARK-Windows.zip">Windows İndir (.exe)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">DEMARK BY LEVADYNE · ON-DEVICE AI SECURITY CORE</div>
+        <h1>Veri mahremiyetinin kritik olduğu sektörler için yerel ve doğrulanabilir anonimleştirme.</h1>
+        <p class="hero-sub">
+          DEMARK; hukuk, sağlık, akademik nitel araştırma ve kurumsal KVKK süreçlerindeki belgeleri bulut API'lerine göndermeden, %100 cihaz içinde anonimleştiren ve maskeleme sonrası sıfır sızıntıyı kriptografik olarak doğrulayan tek kanallı hibrit sistemdir.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="https://github.com/Levadyne/Demark/releases/latest/download/DEMARK-Windows.zip">Windows Uygulamasını İndir (.zip)</a>
+          <a class="btn" href="#demo">Tarayıcıda Canlı Dene</a>
+          <a class="btn" href="https://github.com/Levadyne/Demark" target="_blank" rel="noopener">GitHub Deposu</a>
+        </div>
+
+        <div class="stats">
+          <div>
+            <div class="stat-val">%100 Yerel</div>
+            <div class="stat-lbl">Sıfır bulut API, tam air-gapped mimari</div>
+          </div>
+          <div>
+            <div class="stat-val">5 Katman</div>
+            <div class="stat-lbl">Deterministik + ONNX + GBNF LLM + Doğrulama</div>
+          </div>
+          <div>
+            <div class="stat-val">4 Sektör</div>
+            <div class="stat-lbl">Akademi, Hukuk, Sağlık ve Kurumsal KVKK</div>
+          </div>
+          <div>
+            <div class="stat-val">0 Sızıntı</div>
+            <div class="stat-lbl">SHA-256 sertifikalı çıkış doğrulama kapısı</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mimari">
+      <div class="container">
+        <h2>5 Katmanlı Doğrulanabilir Mimari</h2>
+        <p class="sec-sub">Olasılıksal yapay zekâ modellerine tek başına güvenmek yerine, deterministik kontrol katmanlarıyla sınırlandırılmış tek kanallı kaskad yapı.</p>
+        <div class="grid-5">
+          <div class="card">
+            <div class="card-num">KATMAN 0</div>
+            <div class="card-title">Kanonik Belge Alımı</div>
+            <div class="card-desc">PyMuPDF ve python-docx ile sayfa, tablo ve XML run koordinatlarını koruyarak okuma; PDF Unicode/PUA karakter kanonizasyonu.</div>
+          </div>
+          <div class="card">
+            <div class="card-num">KATMAN 1</div>
+            <div class="card-title">Deterministik + ONNX</div>
+            <div class="card-desc">%100 recall ile TCKN, VKN, IBAN, telefon, tarih ve protokol tespiti + yerel CPU BERTurk ONNX Int8 hızlı aday üretimi.</div>
+          </div>
+          <div class="card">
+            <div class="card-num">KATMAN 2</div>
+            <div class="card-title">GBNF Anlamsal Hakem</div>
+            <div class="card-desc">Yerel llama-server (127.0.0.1) + Qwen3-4B ve katı JSON dilbilgisi (GBNF) ile eşsesli ayrımı, eş-gönderim ve dolaylı risk tespiti.</div>
+          </div>
+          <div class="card">
+            <div class="card-num">KATMAN 3</div>
+            <div class="card-title">Politika Kalkanı & Graf</div>
+            <div class="card-desc">APA atıfları, ICD-10 kodları ve kanun maddelerini koruyan deterministik veto + 2x aynı isim çakışmasını inceleme kuyruğuna yönlendirme.</div>
+          </div>
+          <div class="card">
+            <div class="card-num">KATMAN 4</div>
+            <div class="card-title">Sıfır Sızıntı & Redaksiyon</div>
+            <div class="card-desc">Çıktıda ikinci doğrulama taraması, SHA-256 manifest, PyMuPDF fiziksel PDF redaksiyonu, kayıpsız DOCX ve AES-256-GCM eşleme anahtarı.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="container">
+        <h2>Tarayıcı İçi Canlı Deterministik Demo</h2>
+        <p class="sec-sub">Masaüstü uygulamasında çalışan 5 katmanlı motorun deterministik tarama ve alan bağlamı koruma katmanını doğrudan tarayıcıda test edin. Hiçbir metin sunucuya gönderilmez.</p>
+
+        <div class="demo-controls">
+          <div class="demo-tabs">
+            <button type="button" class="btn btn--sm btn--primary" onclick="loadSample('academic', this)">Akademik Örnek</button>
+            <button type="button" class="btn btn--sm" onclick="loadSample('legal', this)">Hukuk Örneği</button>
+            <button type="button" class="btn btn--sm" onclick="loadSample('healthcare', this)">Sağlık Örneği</button>
+          </div>
+          <button type="button" class="btn btn--sm btn--primary" onclick="runDemo()">Maskelemeyi Çalıştır</button>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-box">
+            <div class="demo-box__head">
+              <span>Girdi Metni</span>
+              <span>Düzenlenebilir</span>
+            </div>
+            <textarea id="demoInput"></textarea>
+          </div>
+          <div class="demo-box">
+            <div class="demo-box__head">
+              <span>Maskelenmiş Çıktı</span>
+              <span id="demoCount">0 kayıt maskelendi</span>
+            </div>
+            <div id="demoOutput"></div>
+          </div>
+        </div>
+        <div class="demo-note">
+          Not: Tarayıcı demosu Katman 1A (deterministik PII) ve Katman 3 (alan koruma kalkanı) kurallarını canlı çalıştırır. Tam anlamsal muhakeme (BERTurk ONNX + Qwen3-4B + gerçek PDF redaksiyonu) masaüstü, CLI ve yerel API sürümlerinde %100 çevrimdışı çalışır.
+        </div>
+      </div>
+    </section>
+
+    <section id="indir">
+      <div class="container">
+        <h2>İndirme ve Geliştirici Kurulumu</h2>
+        <p class="sec-sub">Uygulamayı tek tıkla indirip yerel cihazınızda çalıştırabilir veya aynı çekirdek motoru CLI ve yerel REST API üzerinden entegre edebilirsiniz.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
+          <div class="card">
+            <div class="card-num">SON KULLANICI · TEK TIKLA ÇALIŞTIR</div>
+            <div class="card-title">DEMARK Windows Masaüstü (.exe)</div>
+            <div class="card-desc">Python veya kurulum gerektirmez. Zip'i çıkarıp <code>DEMARK.exe</code> dosyasına çift tıklamanız yeterlidir.</div>
+            <div style="margin-top:8px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn--primary btn--sm" href="https://github.com/Levadyne/Demark/releases/latest/download/DEMARK-Windows.zip">DEMARK-Windows.zip İndir</a>
+              <a class="btn btn--sm" href="https://github.com/Levadyne/Demark/releases" target="_blank" rel="noopener">Tüm Sürümler</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-num">GELİŞTİRİCİ · HIZLI BAŞLANGIÇ</div>
+            <div class="card-title">Kurulum, CLI ve Yerel API</div>
+            <div class="card-desc" style="font-family:var(--mono); font-size:12px; color:#E4E4E7; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; line-height:1.7;">
+              pip install -e ".[dev]"<br/>
+              python run_desktop.py<br/>
+              demark mask ./belgeler --policy legal
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ekip">
+      <div class="container">
+        <h2>Ekip Künyesi</h2>
+        <p class="sec-sub">ÖYG213 — Yapay Zekâ Destekli Yazılım Geliştirme Projesi</p>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="avatar">BE</div>
+            <div>
+              <div style="font-size:15px; font-weight:600;">Beytullah Erden</div>
+              <div style="font-size:13px; color:var(--muted); margin-top:2px;">Arka-yüz Yazılım Geliştirme · Anadolu Üniversitesi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+      <span>DEMARK by LEVADYNE · %100 Çevrimdışı Doğrulanabilir Gizlilik Motoru</span>
+      <a href="https://github.com/Levadyne/Demark" target="_blank" rel="noopener">github.com/Levadyne/Demark</a>
+    </div>
+  </footer>
+
+  <script>
+    const SAMPLES = {
+      academic: `Protokol No: 2026/114-PRK\nGörüşme Tarihi: 14.10.2026\nYürütücü: Prof. Dr. Kerem Aydın (selin.karahan@anadolu.edu.tr)\nT.C. Kimlik No: 28419536750\nTelefon: 0532 418 72 90\nIBAN: TR33 0006 1005 1978 6457 8413 26\n\nMaslach Tükenmişlik Ölçeği ve (Beck, 1996) bulguları değerlendirildi.`,
+      legal: `Esas No: 2025/4812 E.\nKarar Tarihi: 22.12.2026\nDavacı Vekili: Av. Zeynep Kara (zeynep.kara@karahukuk.com.tr)\nT.C. Kimlik No: 63481920514\nTelefon: 0536 012 88 49\nIBAN: TR76 0006 2000 1480 0006 2914 82\n\n6098 sayılı TBK m. 112 ve Yargıtay 11. Hukuk Dairesi içtihadı uyarınca değerlendirilmiştir.`,
+      healthcare: `Protokol No: 2026/9921-KLN\nYatış Tarihi: 08.11.2026\nHasta T.C. Kimlik No: 28419536750\nİletişim: 0542 611 22 33 | hekim@hastane.gov.tr\n\nHastaya ICD-10 F32.1 tanısı konuldu, Sertralin 50 mg başlandı.`
+    };
+
+    function esc(s) {
+      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function runDemo() {
+      const text = document.getElementById("demoInput").value || "";
+      const rules = [
+        { re: /\bTR\d{2}(?:\s?\d{4}){5}\s?\d{2}\b/g, tag: "Finansal No" },
+        { re: /\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/g, tag: "E-posta" },
+        { re: /\b(?:0?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2})\b/g, tag: "Telefon" },
+        { re: /\b[1-9]\d{10}\b/g, tag: "Kimlik No" },
+        { re: /\b\d{4}\/\d{2,6}(?:-[A-Z]{2,5}|\s?E\.)?/g, tag: "Kayıt No" },
+        { re: /\b\d{2}\.\d{2}\.\d{4}\b/g, tag: "Tarih" }
+      ];
+      const matches = [];
+      for (const r of rules) {
+        let m;
+        while ((m = r.re.exec(text)) !== null) {
+          matches.push({ start: m.index, end: m.index + m[0].length, tag: r.tag, val: m[0] });
+        }
+      }
+      matches.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+      const clean = [];
+      let cur = 0;
+      for (const item of matches) {
+        if (item.start >= cur) {
+          clean.push(item);
+          cur = item.end;
+        }
+      }
+      const counters = {};
+      let out = "";
+      let pos = 0;
+      for (const item of clean) {
+        out += esc(text.slice(pos, item.start));
+        counters[item.tag] = (counters[item.tag] || 0) + 1;
+        out += `<span class="mask-pill">[${item.tag} ${counters[item.tag]}]</span>`;
+        pos = item.end;
+      }
+      out += esc(text.slice(pos));
+      document.getElementById("demoOutput").innerHTML = out;
+      document.getElementById("demoCount").textContent = `${clean.length} kayıt maskelendi`;
+    }
+
+    function loadSample(key, btn) {
+      document.querySelectorAll(".demo-tabs .btn").forEach(b => b.classList.remove("btn--primary"));
+      if (btn) btn.classList.add("btn--primary");
+      document.getElementById("demoInput").value = SAMPLES[key] || SAMPLES.academic;
+      runDemo();
+    }
+
+    loadSample("academic");
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "demark"
+version = "1.0.0"
+description = "DEMARK by LEVADYNE — On-Device Verifiable Document De-Identification & Privacy Platform"
+authors = [
+    { name = "LEVADYNE" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7.0",
+    "python-docx>=1.1.0",
+    "lxml>=5.0.0",
+    "pyyaml>=6.0",
+    "pymupdf>=1.24.0",
+    "onnxruntime>=1.17.0",
+    "tokenizers>=0.15.0",
+    "cryptography>=42.0.0",
+]
+
+[project.optional-dependencies]
+reasoning = [
+    "llama-cpp-python>=0.3.0",
+]
+desktop = [
+    "pywebview>=5.0.0",
+]
+api = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
+]
+dev = [
+    "pytest>=8.0.0",
+    "mypy>=1.8.0",
+    "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["levadyne_core*", "apps*", "benchmarks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

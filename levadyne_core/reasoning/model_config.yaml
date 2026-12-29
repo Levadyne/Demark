@@ -1,0 +1,27 @@
+# LEVADYNE Core v2 — Model-Agnostic Local Reasoning Runtime Configuration
+# Any GGUF model weight can be swapped without modifying core deterministic control layers.
+
+default_profile: workstation_pro
+
+profiles:
+  workstation_pro:
+    display_name: "Qwen3-4B (Q4_K_M — Apache 2.0, Vulkan/CPU)"
+    license: "Apache-2.0"
+    filename: "Qwen3-4B-Q4_K_M.gguf"
+    n_ctx: 4096
+    n_threads: 6
+    n_gpu_layers: 20
+    temperature: 0.0
+    max_tokens: 1024
+    disable_thinking_prefix: true
+
+  enterprise_server:
+    display_name: "Qwen3-8B (Q4_K_M — Apache 2.0, Enterprise GPU/Server)"
+    license: "Apache-2.0"
+    filename: "Qwen3-8B-Q4_K_M.gguf"
+    n_ctx: 8192
+    n_threads: 12
+    n_gpu_layers: 99
+    temperature: 0.0
+    max_tokens: 2048
+    disable_thinking_prefix: true

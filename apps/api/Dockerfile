@@ -1,0 +1,14 @@
+# LEVADYNE Privacy Core v2 — Air-Gapped Enterprise API Container
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY pyproject.toml .
+COPY levadyne_core ./levadyne_core
+COPY apps ./apps
+
+RUN pip install --no-cache-dir ".[api]"
+
+EXPOSE 8080
+
+CMD ["uvicorn", "apps.api.server:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080"]

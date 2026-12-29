@@ -1,0 +1,53 @@
+profile_id: corporate
+title_tr: "Kurumsal ve Genel KVKK"
+subtitle_tr: "İç yazışmalar, müşteri kayıtları, İK dosyaları ve bulut LLM öncesi genel veri temizliği."
+enable_indirect_risk_audit: true
+ambiguity_confidence_threshold: 0.85
+
+entity_types:
+  - category: PERSON
+    label_tr: "Kişi Adları"
+    description_tr: "Çalışan, müşteri ve yönetici adları."
+    default_enabled: true
+  - category: ORGANIZATION
+    label_tr: "Şirket ve Kurumlar"
+    description_tr: "Tedarikçi, müşteri ve iş ortağı kurum adları."
+    default_enabled: true
+  - category: NATIONAL_ID
+    label_tr: "TCKN ve VKN"
+    description_tr: "Kimlik ve vergi numaraları."
+    default_enabled: true
+  - category: FINANCIAL_ID
+    label_tr: "IBAN ve Hesap Bilgileri"
+    description_tr: "Banka ve ödeme bilgileri."
+    default_enabled: true
+  - category: PHONE
+    label_tr: "Telefon Numaraları"
+    description_tr: "Tüm telefon kayıtları."
+    default_enabled: true
+  - category: EMAIL_WEB
+    label_tr: "E-posta ve Web Adresleri"
+    description_tr: "Kurumsal ve kişisel e-posta/URL kayıtları."
+    default_enabled: true
+  - category: ADDRESS
+    label_tr: "Açık Adresler"
+    description_tr: "Fiziksel adres kayıtları."
+    default_enabled: true
+  - category: LOCATION
+    label_tr: "Konum / Şehir"
+    description_tr: "İl ve ilçe bilgileri."
+    default_enabled: true
+  - category: DATE_TIME
+    label_tr: "Tarihler"
+    description_tr: "Belge içi tarih kayıtları."
+    default_enabled: false
+  - category: PROTOCOL_CASE_NO
+    label_tr: "Kayıt ve Referans No"
+    description_tr: "Talep, bilet ve dosya numaraları."
+    default_enabled: true
+
+protection_rules:
+  - rule_id: general_regulations
+    label_tr: "Mevzuat Kısaltmaları"
+    description_tr: "KVKK, GDPR, ISO 27001 gibi standart adları korunur."
+    default_enabled: true
